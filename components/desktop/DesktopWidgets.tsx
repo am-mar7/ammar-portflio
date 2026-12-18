@@ -34,11 +34,11 @@ export default function DesktopWidgets() {
     <div
       dir={t.dir}
       className={cn(
-        'pointer-events-none fixed inset-0 z-10 flex items-center px-6 sm:px-10 lg:px-14 pt-12 pb-24',
+        'pointer-events-none fixed inset-0 z-10 flex items-center px-6 sm:px-10 lg:ps-12 lg:pe-32 pt-12 pb-24',
         locale === 'ar' && 'font-arabic'
       )}
     >
-      <div className="pointer-events-auto grid w-full max-w-5xl grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div className="pointer-events-auto mx-auto grid w-full max-w-6xl grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         {/* Left: Concise Identity & Action HUD */}
         <div className="lg:col-span-7 space-y-5">
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300 backdrop-blur-md">

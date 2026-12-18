@@ -73,8 +73,12 @@ export default function Desktop() {
         <>
           <DesktopWidgets />
 
-          {/* Single-click Desktop Icons Rail */}
-          <div className="absolute right-4 top-14 z-20 grid grid-cols-1 gap-2">
+          {/* Single-click Desktop Icons Rail (flips side in RTL so it never overlaps Hero) */}
+          <div
+            className={`absolute top-14 z-20 grid grid-cols-1 gap-2 ${
+              locale === 'ar' ? 'left-4' : 'right-4'
+            }`}
+          >
             {DESKTOP_ICONS.map((icon) =>
               icon.appId === 'whatsapp' ? (
                 <a

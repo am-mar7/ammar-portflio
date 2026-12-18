@@ -32,7 +32,10 @@ export default function TopBar() {
   }, [locale]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 flex h-9 items-center justify-between border-b border-white/10 bg-zinc-950/75 px-3 sm:px-4 text-xs text-white/85 backdrop-blur-2xl select-none">
+    <header
+      dir={t.dir}
+      className="fixed inset-x-0 top-0 z-50 flex h-9 items-center justify-between border-b border-white/10 bg-zinc-950/75 px-3 sm:px-4 text-xs text-white/85 backdrop-blur-2xl select-none"
+    >
       {/* Left: Brand & Quick Nav */}
       <div className="flex items-center gap-1 sm:gap-3">
         <button
