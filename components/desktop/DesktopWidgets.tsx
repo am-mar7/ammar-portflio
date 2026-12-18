@@ -144,7 +144,27 @@ export default function DesktopWidgets() {
                 className="group cursor-pointer space-y-3"
               >
                 <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-zinc-900">
-                  {current.screenshots?.[0] ? (
+                  {current.category === 'mobile' && current.screenshots.length > 0 ? (
+                    <div className="flex h-full w-full items-center justify-center gap-3 bg-linear-to-br from-zinc-900 via-zinc-950 to-zinc-900 px-6 py-3">
+                      {current.screenshots.slice(0, 2).map((src, idx) => (
+                        <div
+                          key={src}
+                          className={cn(
+                            'relative h-full aspect-[393/852] overflow-hidden rounded-[14px] border border-white/20 bg-black shadow-xl transition-transform duration-500',
+                            idx === 0 ? '-rotate-2 group-hover:rotate-0' : 'rotate-2 group-hover:rotate-0'
+                          )}
+                        >
+                          <Image
+                            src={src}
+                            alt={current.title}
+                            fill
+                            className="object-contain"
+                            sizes="160px"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  ) : current.screenshots?.[0] ? (
                     <Image
                       src={current.screenshots[0]}
                       alt={current.title}

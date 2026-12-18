@@ -22,7 +22,7 @@ export const projects: Project[] = [
     challenges:
       'Guaranteeing zero lost workout sets when athletes train in dead-zone gyms while keeping the UI effortless for 1-tap beginners and progressive-overload lifters.',
     technologies: ['React Native', 'Expo', 'Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'GitHub Actions'],
-    screenshots: ['/screenshots/darb.png'],
+    screenshots: ['/screenshots/darb.png', '/screenshots/darb_roster.png'],
     githubUrl: 'https://github.com/am-mar7/darb',
     sandboxType: 'mobile-sim',
     featured: true,
