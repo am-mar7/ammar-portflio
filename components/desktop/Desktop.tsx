@@ -18,6 +18,7 @@ import CommandPalette from './CommandPalette';
 import MobileHome from '../mobile/MobileHome';
 import WindowManager from '@/components/window/WindowManager';
 import ReaderModeView from '@/components/reader/ReaderModeView';
+import MagneticCursor from '@/components/creative/MagneticCursor';
 
 const DESKTOP_ICONS: (
   | { appId: AppId; label: string; Icon: LucideIcon; badge?: string }
@@ -103,6 +104,7 @@ export default function Desktop() {
       <WindowManager />
       {!isMobile && viewMode === 'os' && <Taskbar />}
       <CommandPalette />
+      {!isMobile && <MagneticCursor />}
 
       {!booted && <BootScreen onSkip={skipBoot} />}
     </div>

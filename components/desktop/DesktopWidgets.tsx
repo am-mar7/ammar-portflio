@@ -9,14 +9,13 @@ import {
   Layers,
   MessageSquare,
   Search,
-  Sparkles,
-  Terminal,
   Box,
 } from 'lucide-react';
 import { featuredProjects } from '@/lib/data/projects';
 import { useDesktopStore } from '@/stores/desktopStore';
 import { playUiTick } from '@/lib/utils/sound';
 import { cn } from '@/lib/utils';
+import ShipTimeline from '@/components/creative/ShipTimeline';
 
 export default function DesktopWidgets() {
   const { openWindow, setSpotlightOpen, toggleViewMode, soundEnabled } = useDesktopStore();
@@ -96,17 +95,7 @@ export default function DesktopWidgets() {
           </div>
 
           {/* Quick Proof Strip */}
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs text-zinc-400 font-mono">
-            <span className="inline-flex items-center gap-1.5">
-              <Sparkles className="h-3.5 w-3.5 text-sky-400" /> 5,000+ Monthly Shoppers (Activo)
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Box className="h-3.5 w-3.5 text-emerald-400" /> VTK.js 3D CBCT Viewports
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Terminal className="h-3.5 w-3.5 text-indigo-400" /> A2SV · Codeforces
-            </span>
-          </div>
+          <ShipTimeline />
         </div>
 
         {/* Right: Featured Ship Spotlight Widget */}
@@ -147,6 +136,7 @@ export default function DesktopWidgets() {
 
             {current && (
               <div
+                data-cursor="Play Demo"
                 onClick={() => {
                   playUiTick(soundEnabled, 'open');
                   openWindow('project-detail', { projectId: current.id, project: current });

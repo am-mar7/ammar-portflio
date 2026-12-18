@@ -106,6 +106,7 @@ export default function Window({ window: win, children }: WindowProps) {
     >
       {/* Title bar */}
       <div
+        data-cursor="Drag"
         className="flex h-11 shrink-0 cursor-move select-none items-center justify-between border-b border-white/10 bg-zinc-900/70 px-4"
         onMouseDown={handleMouseDown}
         onDoubleClick={() => maximizeWindow(win.id)}

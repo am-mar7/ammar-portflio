@@ -2,6 +2,7 @@
 
 import { useThemeStore } from '@/stores/themeStore';
 import { cn } from '@/lib/utils';
+import AuroraCanvas from '@/components/creative/AuroraCanvas';
 
 interface WallpaperProps {
   dimmed?: boolean;
@@ -37,6 +38,9 @@ export default function Wallpaper({ dimmed = false }: WallpaperProps) {
           backgroundSize: '48px 48px',
         }}
       />
+
+      {/* Interactive constellation & spotlight canvas */}
+      <AuroraCanvas />
 
       {/* Focus dimmer when windows are open */}
       <div
