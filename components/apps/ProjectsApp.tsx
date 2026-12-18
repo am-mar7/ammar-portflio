@@ -3,7 +3,9 @@
 import { useState, useMemo } from 'react';
 import Image from 'next/image';
 import { useDesktopStore } from '@/stores/desktopStore';
-import { projects } from '@/lib/data/projects';
+import { useLocaleStore } from '@/stores/localeStore';
+import { COPY } from '@/lib/i18n/translations';
+import { projects, localizeProject } from '@/lib/data/projects';
 import { ProjectCategory } from '@/types/project';
 import { cn } from '@/lib/utils';
 import { ExternalLink, Star, Layers, ShoppingBag, Smartphone, Layout, BarChart3, Box, Cpu } from 'lucide-react';
@@ -14,12 +16,19 @@ type FilterCategory = 'all' | ProjectCategory;
 export default function ProjectsApp() {
   const openWindow = useDesktopStore((s) => s.openWindow);
   const soundEnabled = useDesktopStore((s) => s.soundEnabled);
+  const locale = useLocaleStore((s) => s.locale);
+  const t = COPY[locale];
   const [selectedCategory, setSelectedCategory] = useState<FilterCategory>('all');
 
+  const localizedProjects = useMemo(
+    () => projects.map((p) => ({ raw: p, localized: localizeProject(p, locale) })),
+    [locale]
+  );
+
   const filteredProjects = useMemo(() => {
-    if (selectedCategory === 'all') return projects;
-    return projects.filter((p) => p.category === selectedCategory);
-  }, [selectedCategory]);
+    if (selectedCategory === 'all') return localizedProjects;
+    return localizedProjects.filter((item) => item.raw.category === selectedCategory);
+  }, [selectedCategory, localizedProjects]);
 
   const counts = useMemo(
     () => ({
@@ -35,25 +44,29 @@ export default function ProjectsApp() {
   );
 
   const filters: { id: FilterCategory; label: string; count: number; Icon: typeof Layers }[] = [
-    { id: 'all', label: 'All', count: counts.all, Icon: Layers },
-    { id: 'mobile', label: 'Mobile Apps', count: counts.mobile, Icon: Smartphone },
-    { id: 'deep-tech', label: 'Systems & AI', count: counts.deepTech, Icon: Cpu },
-    { id: 'ecommerce', label: 'E-Commerce', count: counts.ecommerce, Icon: ShoppingBag },
-    { id: 'saas', label: 'SaaS', count: counts.saas, Icon: BarChart3 },
-    { id: 'landing', label: 'Landing UI', count: counts.landing, Icon: Layout },
-    { id: 'medical', label: '3D Medical', count: counts.medical, Icon: Box },
+    { id: 'all', label: t.projects.all, count: counts.all, Icon: Layers },
+    { id: 'mobile', label: t.projects.mobile, count: counts.mobile, Icon: Smartphone },
+    { id: 'deep-tech', label: t.projects.systems, count: counts.deepTech, Icon: Cpu },
+    { id: 'ecommerce', label: t.projects.ecommerce, count: counts.ecommerce, Icon: ShoppingBag },
+    { id: 'saas', label: t.projects.saas, count: counts.saas, Icon: BarChart3 },
+    { id: 'landing', label: t.projects.landing, count: counts.landing, Icon: Layout },
+    { id: 'medical', label: t.projects.medical, count: counts.medical, Icon: Box },
   ];
 
   return (
-    <div className="h-full overflow-y-auto bg-zinc-950 p-6 sm:p-8 text-white font-sans">
+    <div
+      dir={t.dir}
+      className={cn(
+        'h-full overflow-y-auto bg-zinc-950 p-6 sm:p-8 text-white',
+        locale === 'ar' ? 'font-arabic' : 'font-sans'
+      )}
+    >
       <header className="mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-5">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
-            Selected Commercial Work
+          <h1 className={cn('text-2xl sm:text-3xl font-bold tracking-tight text-white', locale === 'en' && 'font-display')}>
+            {t.projects.heading}
           </h1>
-          <p className="mt-1 text-xs sm:text-sm text-zinc-400">
-            Click any project to inspect its case study and play with its live interactive demo.
-          </p>
+          <p className="mt-1 text-xs sm:text-sm text-zinc-400">{t.projects.sub}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-white/10 bg-zinc-900/80 p-1">
@@ -76,12 +89,13 @@ export default function ProjectsApp() {
       </header>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {filteredProjects.map((p) => (
+        {filteredProjects.map(({ raw, localized: p }) => (
           <div
             key={p.id}
+            data-cursor="Inspect"
             onClick={() => {
               playUiTick(soundEnabled, 'open');
-              openWindow('project-detail', { projectId: p.id, project: p });
+              openWindow('project-detail', { projectId: p.id, project: raw });
             }}
             className="group cursor-pointer flex flex-col justify-between rounded-2xl border border-white/10 bg-zinc-900/70 p-4 sm:p-5 backdrop-blur-md transition-all hover:-translate-y-1 hover:border-sky-500/40 hover:bg-zinc-900 hover:shadow-2xl hover:shadow-sky-500/10"
           >
@@ -107,13 +121,7 @@ export default function ProjectsApp() {
                           idx === 0 ? '-rotate-2 group-hover:rotate-0 group-hover:scale-105' : 'rotate-2 group-hover:rotate-0 group-hover:scale-105'
                         )}
                       >
-                        <Image
-                          src={src}
-                          alt={`${p.shortTitle || p.title} screen ${idx + 1}`}
-                          fill
-                          className="object-contain"
-                          sizes="180px"
-                        />
+                        <Image src={src} alt={`${p.shortTitle || p.title} screen ${idx + 1}`} fill className="object-contain" sizes="180px" />
                       </div>
                     ))}
                   </div>
@@ -141,13 +149,11 @@ export default function ProjectsApp() {
                 ) : (
                   <div className="flex h-full w-full flex-col items-center justify-center bg-linear-to-br from-cyan-950 via-zinc-900 to-indigo-950 p-4 text-center">
                     <Box className="h-10 w-10 text-cyan-400 mb-2 transition-transform group-hover:scale-110" />
-                    <span className="font-mono text-xs text-cyan-200">
-                      Interactive 3D MPR Crosshair Demo
-                    </span>
+                    <span className="font-mono text-xs text-cyan-200">{p.metric}</span>
                   </div>
                 )}
 
-                <div className="absolute left-3 top-3 z-20 flex items-center gap-2">
+                <div className="absolute left-3 top-3 z-20">
                   <span className="rounded-lg bg-zinc-950/85 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md border border-white/15 shadow-md">
                     {p.badge}
                   </span>
@@ -164,7 +170,7 @@ export default function ProjectsApp() {
                     <span className="rounded-md bg-black/70 px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-zinc-300 backdrop-blur-md border border-white/10">
                       {p.deliverableType}
                     </span>
-                    <span className="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-mono font-medium text-emerald-300 backdrop-blur-md border border-emerald-500/40 shadow-sm">
+                    <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-mono font-medium text-emerald-300 backdrop-blur-md border border-emerald-500/40">
                       {p.metric}
                     </span>
                   </div>
@@ -182,7 +188,7 @@ export default function ProjectsApp() {
                 </div>
               )}
 
-              <div className="mt-4 px-1">
+              <div className="mt-3.5 px-1">
                 <div className="flex items-start justify-between gap-2">
                   <h3 className="text-base font-semibold text-white transition-colors group-hover:text-sky-400">
                     {p.title}
@@ -194,24 +200,23 @@ export default function ProjectsApp() {
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
                       className="text-zinc-400 hover:text-white p-1 rounded-md hover:bg-white/10 transition-colors"
-                      title="Open Live Site"
+                      title={t.projects.liveSite}
                     >
                       <ExternalLink className="h-4 w-4" />
                     </a>
                   )}
                 </div>
-
-                <p className="mt-2 text-xs leading-relaxed text-zinc-400">{p.description}</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">{p.description}</p>
               </div>
             </div>
 
-            <div className="mt-4 border-t border-white/5 pt-3 px-1 flex flex-wrap gap-1.5">
-              {p.technologies.map((t) => (
+            <div className="mt-3.5 border-t border-white/5 pt-3 px-1 flex flex-wrap gap-1.5">
+              {p.technologies.map((tech) => (
                 <span
-                  key={t}
-                  className="rounded-md border border-white/10 bg-white/5 px-2.5 py-0.5 text-[10px] font-mono text-zinc-300"
+                  key={tech}
+                  className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-mono text-zinc-300"
                 >
-                  {t}
+                  {tech}
                 </span>
               ))}
             </div>

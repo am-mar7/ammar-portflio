@@ -2,63 +2,64 @@
 
 import * as React from 'react';
 import { useDesktopStore } from '@/stores/desktopStore';
+import { useLocaleStore } from '@/stores/localeStore';
+import { COPY } from '@/lib/i18n/translations';
 import { AppId } from '@/types/window';
-import { featuredProjects } from '@/lib/data/projects';
+import { featuredProjects, localizeProject } from '@/lib/data/projects';
 import { cn } from '@/lib/utils';
-import {
-  Layers,
-  Sparkles,
-  ShieldCheck,
-  Terminal,
-  FileText,
-  Mail,
-  ArrowRight,
-  BookOpen,
-  LucideIcon,
-} from 'lucide-react';
+import { Layers, Sparkles, ShieldCheck, Terminal, FileText, Mail, ArrowRight, BookOpen, LucideIcon } from 'lucide-react';
 import { WhatsappIcon } from '@/components/WhatsappIcon';
-
-const GRID_APPS: { appId: AppId; label: string; Icon: LucideIcon; accent: string }[] = [
-  { appId: 'projects', label: 'Work', Icon: Layers, accent: 'from-sky-500/30 to-blue-600/30' },
-  { appId: 'services', label: 'Services', Icon: Sparkles, accent: 'from-amber-500/30 to-orange-600/30' },
-  { appId: 'about', label: 'Story', Icon: ShieldCheck, accent: 'from-indigo-500/30 to-purple-600/30' },
-  { appId: 'skills', label: 'Terminal', Icon: Terminal, accent: 'from-emerald-500/30 to-teal-600/30' },
-  { appId: 'resume', label: 'Resume', Icon: FileText, accent: 'from-rose-500/30 to-pink-600/30' },
-  { appId: 'contact', label: 'Message', Icon: Mail, accent: 'from-cyan-500/30 to-sky-600/30' },
-];
 
 export default function MobileHome() {
   const openWindow = useDesktopStore((s) => s.openWindow);
   const toggleViewMode = useDesktopStore((s) => s.toggleViewMode);
+  const locale = useLocaleStore((s) => s.locale);
+  const t = COPY[locale];
   const [featuredIdx, setFeaturedIdx] = React.useState(0);
+
+  const GRID_APPS: { appId: AppId; label: string; Icon: LucideIcon; accent: string }[] = [
+    { appId: 'projects', label: t.nav.work, Icon: Layers, accent: 'from-sky-500/30 to-blue-600/30' },
+    { appId: 'services', label: t.nav.services, Icon: Sparkles, accent: 'from-amber-500/30 to-orange-600/30' },
+    { appId: 'about', label: t.nav.story, Icon: ShieldCheck, accent: 'from-indigo-500/30 to-purple-600/30' },
+    { appId: 'skills', label: t.nav.skills, Icon: Terminal, accent: 'from-emerald-500/30 to-teal-600/30' },
+    { appId: 'resume', label: t.nav.resume, Icon: FileText, accent: 'from-rose-500/30 to-pink-600/30' },
+    { appId: 'contact', label: t.nav.contact, Icon: Mail, accent: 'from-cyan-500/30 to-sky-600/30' },
+  ];
 
   const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '+201023134890').replace(/[^0-9]/g, '');
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     'Hi Ammar, I checked your portfolio on mobile and would like to discuss a project.'
   )}`;
 
-  const spotlight = featuredProjects[featuredIdx] ?? featuredProjects[0];
+  const rawSpotlight = featuredProjects[featuredIdx] ?? featuredProjects[0];
+  const spotlight = rawSpotlight ? localizeProject(rawSpotlight, locale) : undefined;
 
   return (
-    <div className="flex h-full w-full flex-col justify-between overflow-y-auto px-5 pt-14 pb-28">
-      <div className="space-y-6">
+    <div
+      dir={t.dir}
+      className={cn(
+        'flex h-full w-full flex-col justify-between overflow-y-auto px-5 pt-14 pb-28',
+        locale === 'ar' && 'font-arabic'
+      )}
+    >
+      <div className="space-y-5">
         {/* Identity Header */}
-        <div className="space-y-2 text-white">
+        <div className="space-y-1.5 text-white">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/15 px-3 py-1 text-[11px] font-medium text-emerald-300 backdrop-blur-md">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            Available for Q4 Projects
+            {t.available}
           </div>
-          <h1 className="font-display text-3xl font-semibold tracking-tight">Ammar Alaa</h1>
-          <p className="text-xs leading-relaxed text-zinc-300">
-            Product Engineer building high-converting storefronts, mobile SaaS &amp; 3D web systems.
-          </p>
+          <h1 className={cn('text-3xl font-semibold tracking-tight', locale === 'en' && 'font-display')}>
+            {t.name}
+          </h1>
+          <p className="text-xs leading-relaxed text-zinc-300">{t.heroTagline}</p>
         </div>
 
         {/* Interactive Featured Work Card */}
         {spotlight && (
           <div className="rounded-2xl border border-white/15 bg-zinc-950/75 p-4 backdrop-blur-xl shadow-xl">
             <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400 mb-2">
-              <span>FEATURED WORK</span>
+              <span>{t.featuredLabel}</span>
               <div className="flex gap-1.5">
                 {featuredProjects.map((p, idx) => (
                   <button
@@ -76,8 +77,8 @@ export default function MobileHome() {
             </div>
             <button
               type="button"
-              onClick={() => openWindow('project-detail', { projectId: spotlight.id, project: spotlight })}
-              className="w-full text-left"
+              onClick={() => openWindow('project-detail', { projectId: spotlight.id, project: rawSpotlight })}
+              className={cn('w-full', locale === 'ar' ? 'text-right' : 'text-left')}
             >
               <div className="text-sm font-semibold text-white">{spotlight.title}</div>
               <p className="mt-1 line-clamp-2 text-xs text-zinc-400">{spotlight.description}</p>
@@ -86,7 +87,7 @@ export default function MobileHome() {
                   {spotlight.metric}
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs font-semibold text-sky-400">
-                  Open Demo <ArrowRight className="h-3.5 w-3.5" />
+                  {t.openDemo} <ArrowRight className={cn('h-3.5 w-3.5', locale === 'ar' && 'rotate-180')} />
                 </span>
               </div>
             </button>
@@ -116,7 +117,6 @@ export default function MobileHome() {
             </button>
           ))}
 
-          {/* Reader Mode */}
           <button
             type="button"
             onClick={toggleViewMode}
@@ -126,11 +126,10 @@ export default function MobileHome() {
               <BookOpen className="h-6 w-6 text-white" strokeWidth={1.8} />
             </span>
             <span className="line-clamp-1 text-[11px] font-medium text-white drop-shadow-md">
-              Reader
+              {t.readerView}
             </span>
           </button>
 
-          {/* WhatsApp */}
           <a
             href={whatsappUrl}
             target="_blank"
@@ -141,7 +140,7 @@ export default function MobileHome() {
               <WhatsappIcon className="h-6 w-6" />
             </span>
             <span className="line-clamp-1 text-[11px] font-medium text-white drop-shadow-md">
-              Chat
+              {t.nav.whatsapp}
             </span>
           </a>
         </div>

@@ -3,10 +3,16 @@
 import { useState } from 'react';
 import { Send, Loader2, Check, AlertCircle } from 'lucide-react';
 import { WhatsappIcon } from '@/components/WhatsappIcon';
+import { useLocaleStore } from '@/stores/localeStore';
+import { COPY } from '@/lib/i18n/translations';
+import { cn } from '@/lib/utils';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 export default function ContactApp() {
+  const locale = useLocaleStore((s) => s.locale);
+  const t = COPY[locale];
+
   const [status, setStatus] = useState<Status>('idle');
   const [feedback, setFeedback] = useState('');
   const [name, setName] = useState('');
@@ -40,7 +46,7 @@ export default function ContactApp() {
       }
 
       setStatus('sent');
-      setFeedback('Message delivered — Ammar will reply shortly.');
+      setFeedback(t.contact.sent);
       setName('');
       setEmail('');
       setSubject('');
@@ -53,9 +59,13 @@ export default function ContactApp() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex h-full flex-col bg-zinc-950 text-white">
+    <form
+      dir={t.dir}
+      onSubmit={onSubmit}
+      className={cn('flex h-full flex-col bg-zinc-950 text-white', locale === 'ar' && 'font-arabic')}
+    >
       <div className="grid grid-cols-[80px_1fr] gap-y-2 border-b border-white/10 px-4 py-3 text-sm">
-        <label className="self-center text-white/50">To</label>
+        <label className="self-center text-white/50">{t.contact.to}</label>
         <div className="flex items-center justify-between gap-2">
           <span className="text-white/80 font-mono text-xs">hello@ammar.dev</span>
           <a
@@ -64,12 +74,12 @@ export default function ContactApp() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 px-2 py-0.5 text-[11px] font-medium text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25"
           >
-            <WhatsappIcon className="h-3 w-3" /> Prefer WhatsApp?
+            <WhatsappIcon className="h-3 w-3" /> {t.contact.preferWa}
           </a>
         </div>
 
         <label className="self-center text-white/50" htmlFor="contact-email">
-          From
+          {t.contact.from}
         </label>
         <input
           id="contact-email"
@@ -82,7 +92,7 @@ export default function ContactApp() {
         />
 
         <label className="self-center text-white/50" htmlFor="contact-name">
-          Name
+          {t.contact.name}
         </label>
         <input
           id="contact-name"
@@ -90,12 +100,12 @@ export default function ContactApp() {
           minLength={2}
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="Your name"
+          placeholder={t.contact.name}
           className="rounded-sm bg-transparent px-1 -mx-1 outline-none placeholder:text-white/30 focus:bg-white/5"
         />
 
         <label className="self-center text-white/50" htmlFor="contact-subject">
-          Subject
+          {t.contact.subject}
         </label>
         <input
           id="contact-subject"
@@ -103,7 +113,7 @@ export default function ContactApp() {
           minLength={2}
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
-          placeholder="Project scope, timeline, or role"
+          placeholder={t.contact.subject}
           className="rounded-sm bg-transparent px-1 -mx-1 outline-none placeholder:text-white/30 focus:bg-white/5"
         />
       </div>
@@ -113,7 +123,7 @@ export default function ContactApp() {
         minLength={10}
         value={message}
         onChange={(e) => setMessage(e.target.value)}
-        placeholder="Tell me about what you're building (minimum 10 characters)…"
+        placeholder={t.contact.placeholderMsg}
         className="min-h-0 flex-1 resize-none bg-transparent p-4 text-sm outline-none placeholder:text-white/30"
       />
 
@@ -140,7 +150,7 @@ export default function ContactApp() {
           ) : (
             <Send className="h-3.5 w-3.5" />
           )}
-          Send Message
+          {t.contact.send}
         </button>
       </div>
     </form>

@@ -1,57 +1,122 @@
 import { Project } from '@/types/project';
+import { Locale } from '@/stores/localeStore';
 
 export const projects: Project[] = [
   {
     id: 'darb-mobile-app',
     slug: 'darb',
-    title: 'Darb (دَرْب) — Full-Stack Mobile SaaS for Fitness Coaches',
+    title: 'Darb (دَرْب) — Fitness Coaching SaaS',
     shortTitle: 'Darb (دَرْب)',
     category: 'mobile',
-    deliverableType: 'Cross-Platform Mobile SaaS',
-    badge: 'v2.0.1 Shipped · Android & Web',
-    metric: 'Offline Sync · CI/CD · Billing',
+    deliverableType: 'Mobile SaaS',
+    badge: 'v2.0.1 Shipped',
+    metric: 'Offline Sync · CI/CD',
     timeline: 'Production MVP',
-    role: 'Product Architect & Full-Stack Engineer',
+    role: 'Product Architect & Full-Stack',
     status: 'working on',
     description:
-      'Production mobile SaaS connecting personal trainers with clients. Features "5-Year-Old UX" dual-speed workout logging, offline execution queue, signed WhatsApp billing concierge, and automated EAS APK releases.',
+      'Mobile SaaS for coaches & athletes: 1-tap or lifter workout logging, offline queue, and WhatsApp billing.',
     longDescription:
-      'End-to-end fitness coaching ecosystem built with React Native (Expo), Next.js, and Supabase PostgreSQL. Solves coach chaos with deep-link client onboarding, offline-first workout execution with idempotency keys, real-time coach/client chat & photo updates, graduated usage billing with signed /billing/pay concierge flows, and automated GitHub Actions + EAS Android v2.0.1 builds.',
+      'Built with React Native (Expo), Next.js, and Supabase. Includes offline-first workout sync, coach/client chat, signed WhatsApp billing concierge, and automated EAS Android v2.0.1 builds.',
     architectureNotes:
-      'Modular Supabase DB schema (tables, RPCs, RLS), offline workout queue with idempotent sync, Next.js SSR admin & billing dashboard, and non-blocking EAS CI/CD pipelines.',
+      'Modular Supabase RLS schema, idempotent offline workout queue, and GitHub Actions EAS CI/CD.',
     challenges:
-      'Guaranteeing zero lost workout sets when athletes train in dead-zone gyms while keeping the UI effortless for 1-tap beginners and progressive-overload lifters.',
-    technologies: ['React Native', 'Expo', 'Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'GitHub Actions'],
+      'Zero lost sets in dead-zone gyms while keeping logging effortless for beginners and lifters.',
+    technologies: ['React Native', 'Expo', 'Next.js', 'Supabase', 'TypeScript'],
     screenshots: ['/screenshots/darb.png', '/screenshots/darb_roster.png'],
     githubUrl: 'https://github.com/am-mar7/darb',
     sandboxType: 'mobile-sim',
     featured: true,
+    ar: {
+      title: 'دَرْب (Darb) — تطبيق تدريب للكباتن',
+      shortTitle: 'دَرْب',
+      deliverableType: 'تطبيق موبايل SaaS',
+      badge: 'نسخة v2.0.1',
+      metric: 'مزامنة أوفلاين · CI/CD',
+      description:
+        'تطبيق بيربط الكباتن بالمتدربين: تسجيل تمرين بضغطة واحدة أو بالأوزان، أوفلاين، وفواتير واتساب.',
+      longDescription:
+        'مبني بـ React Native و Next.js و Supabase. فيه مزامنة أوفلاين للتمرين، شات مباشر، فواتير واتساب موثقة، وإصدارات أندرويد أوتوماتيكية.',
+      architectureNotes: 'قواعد بيانات Supabase محمية بـ RLS مع طابور مزامنة أوفلاين و CI/CD.',
+      challenges: 'حفظ بيانات التمرين جوه الجيم من غير نت مع واجهة سهلة لأي متدرب.',
+    },
   },
   {
     id: 'polyvector-search',
     slug: 'polyvector',
-    title: 'PolyVector — In-Engine PostgreSQL Hybrid Search Engine',
+    title: 'PolyVector — PostgreSQL Hybrid Search',
     shortTitle: 'PolyVector',
     category: 'deep-tech',
-    deliverableType: 'Open-Source Python & TS Engine',
-    badge: '3.2× Faster Than ES Hybrid',
-    metric: '100k Records · Zero API Cost',
+    deliverableType: 'Python & TS Engine',
+    badge: '3.2× vs ES Hybrid',
+    metric: '100k Rows · $0 API',
     timeline: 'Registry Ready',
     role: 'Creator & Systems Engineer',
     status: 'finished',
     description:
-      'Standalone in-engine hybrid search for PostgreSQL fusing HNSW vector indexes with length-normalized BM25 full-text search in one parameterized SQL query—running 100% locally on CPU via ONNX.',
+      'In-engine PostgreSQL HNSW + BM25 search in one SQL query. 100% local CPU ONNX embeddings, beating ES by 3.2×.',
     longDescription:
-      'Engineered publishable Python (polyvector) and TypeScript (@polyvector/core) libraries that eliminate external vector DBs and paid embedding APIs. Combines pgvector HNSW similarity with native ts_rank_cd(32) BM25 scoring and DISTINCT ON deduplication, beating Elasticsearch Hybrid by 3.2× on 100k-record benchmarks.',
+      'Publishable Python and TypeScript libraries fusing pgvector HNSW with native BM25 (ts_rank_cd) inside one parameterized SQL query—zero external vector DBs or paid API tokens.',
     architectureNotes:
-      'Local ONNX CPU inference (fastembed / @xenova/transformers) paired with single-roundtrip parameterized SQL fusion and automated benchmark harnesses up to 1M rows.',
+      'Local ONNX CPU embeddings (fastembed / transformers.js) + single-roundtrip SQL fusion.',
     challenges:
-      'Balancing semantic HNSW recall with exact-match BM25 precision inside a single PostgreSQL query plan without incurring external network hops.',
-    technologies: ['PostgreSQL', 'pgvector', 'Python', 'TypeScript', 'ONNX', 'BM25', 'HNSW'],
+      'Balancing semantic recall and exact lexical precision inside one PostgreSQL query plan.',
+    technologies: ['PostgreSQL', 'pgvector', 'Python', 'TypeScript', 'ONNX'],
     screenshots: [],
     githubUrl: 'https://github.com/am-mar7',
     sandboxType: 'hybrid-search',
     featured: true,
+    ar: {
+      title: 'PolyVector — محرك بحث هجين جوه PostgreSQL',
+      shortTitle: 'PolyVector',
+      deliverableType: 'مكتبة Python و TS',
+      badge: 'أسرع 3.2× من ES',
+      metric: '100 ألف سجل · مجاني 100%',
+      description:
+        'دمج بحث المتجهات HNSW مع BM25 في استعلام SQL واحد محلي على البروسيسور من غير API مدفوع.',
+      longDescription:
+        'مكتبات جاهزة للـ Python والـ TypeScript بتشغل البحث الدلالي والنصي جوه PostgreSQL مباشرة بأداء أسرع 3.2 مرة من Elasticsearch Hybrid.',
+      architectureNotes: 'تشغيل ONNX محلي على CPU مع استعلام SQL موحد.',
+      challenges: 'تحقيق توازن بين البحث بالمعنى والبحث بالكلمة في استعلام واحد سريع.',
+    },
+  },
+  {
+    id: '3fn-focus-app',
+    slug: '3fn',
+    title: '3fn — Arabic-First Android Focus Blocker',
+    shortTitle: '3fn',
+    category: 'mobile',
+    deliverableType: 'Android Focus App',
+    badge: 'Play Ready · 39/39',
+    metric: '0-Accessibility Safe',
+    timeline: 'V1 Hardened',
+    role: 'Android Systems Engineer',
+    status: 'finished',
+    description:
+      'Calm digital boundaries on Android (Kotlin). 400ms/15s Scout loop & anti-tamper clock without Accessibility permissions.',
+    longDescription:
+      'Play-Store-compliant focus app (com.lab.afn) built in Kotlin & Jetpack Compose with Cairo typography, 08:00 daily limit boundary, uncancellable focus locks, and monotonic anti-tamper checks.',
+    architectureNotes:
+      'Kotlin + Jetpack Compose, UsageStatsManager + overlay lockout, and monotonic clock checks.',
+    challenges:
+      'Enforcing hard app locks across strict OEM ROMs without AccessibilityService rejections.',
+    technologies: ['Android', 'Kotlin', 'Jetpack Compose', 'UsageStatsManager'],
+    screenshots: ['/screenshots/3fn.png', '/screenshots/3fn_usage.png'],
+    sandboxType: 'focus-lock',
+    featured: true,
+    ar: {
+      title: '3fn — تطبيق أندرويد للتركيز وحظر الملهيات',
+      shortTitle: '3fn',
+      deliverableType: 'تطبيق أندرويد أصلي',
+      badge: 'جاهز لـ Play · 39/39',
+      metric: 'آمن بدون Accessibility',
+      description:
+        'حدود رقمية هادية بواجهة عربية أصيلة: مراقبة 400ms ومنع تلاعب بالوقت من غير صلاحية Accessibility.',
+      longDescription:
+        'تطبيق أندرويد بـ Kotlin و Jetpack Compose بيحسب استخدامك الحقيقي، بيقفل السوشيال في جلسات التركيز، وبيمنع التحايل بتغيير ساعة الموبايل.',
+      architectureNotes: 'Kotlin و Jetpack Compose مع UsageStatsManager وساعة نظام مقاومة للتلاعب.',
+      challenges: 'ضمان استمرار الحظر على أجهزة أندرويد الصينية من غير رفض جوجل بلاي.',
+    },
   },
   {
     id: 'activo-store',
@@ -59,50 +124,36 @@ export const projects: Project[] = [
     title: 'Activo Store — DTC Fashion E-Commerce',
     shortTitle: 'Activo Store',
     category: 'ecommerce',
-    deliverableType: 'E-Commerce Storefront',
-    badge: 'Live E-Commerce',
-    metric: '5,000+ monthly shoppers',
+    deliverableType: 'Shopify Storefront',
+    badge: 'Live Store',
+    metric: '5,000+ shoppers/mo',
     timeline: '2 weeks',
-    role: 'Lead Frontend & Shopify Architect',
+    role: 'Lead Shopify Architect',
     status: 'finished',
     description:
-      'High-converting apparel storefront engineered for the Egyptian market. Features bespoke bilingual typography (Bodoni Moda & IBM Plex Arabic), mobile-first navigation, and fast checkout flow.',
+      'High-speed Egyptian apparel store with bilingual EN/AR typography and 1-click WhatsApp checkout.',
     longDescription:
-      'Architected and customized for active commercial sales in Egypt. Optimized mobile layout to reduce bounce rates, styled bilingual typography for seamless Arabic and English reading, integrated WhatsApp direct ordering, and streamlined product collections for rapid discovery.',
-    architectureNotes:
-      'Custom Liquid section schema paired with modular Tailwind CSS utilities, Cloudflare edge caching, and dynamic RTL/LTR directional token switching.',
-    challenges:
-      'Maintaining sub-2s mobile LCP on image-heavy apparel lookbooks while keeping Arabic and English typographic rhythm balanced across viewports.',
-    technologies: ['Shopify', 'Liquid', 'Tailwind CSS', 'JavaScript', 'Cloudflare', 'Bilingual UX'],
+      'Engineered for commercial scale in Egypt with Bodoni Moda & IBM Plex Arabic typography, Cloudflare edge caching, and mobile-first WhatsApp ordering.',
+    architectureNotes: 'Custom Shopify Liquid sections, Tailwind utilities, and RTL/LTR token switching.',
+    challenges: 'Keeping mobile LCP under 2s on image-heavy apparel lookbooks.',
+    technologies: ['Shopify', 'Liquid', 'Tailwind CSS', 'Cloudflare', 'RTL/LTR'],
     screenshots: ['/screenshots/activo.png'],
     liveUrl: 'https://activostore.com/',
     sandboxType: 'bilingual-store',
     featured: true,
-  },
-  {
-    id: '3fn-focus-app',
-    slug: '3fn',
-    title: '3fn — Arabic-First Android Focus & App Blocker',
-    shortTitle: '3fn',
-    category: 'mobile',
-    deliverableType: 'Native Android Focus System',
-    badge: 'Google Play Ready · 39/39 Tests',
-    metric: '0-Accessibility Policy Safe',
-    timeline: 'V1 Hardened',
-    role: 'Android Systems & Product Engineer',
-    status: 'finished',
-    description:
-      'Calm, honest digital boundaries for Android (Kotlin + Jetpack Compose). Built without AccessibilityService using a decoupled 400ms/15s Scout-Accountant loop, monotonic clock anti-tamper checks, and Arabic-first UX.',
-    longDescription:
-      'Engineered an Android digital-wellbeing & focus enforcement app (com.lab.afn) that passes strict Play Store review without Accessibility permissions. Features a 4-step reality-check onboarding, 08:00 daily limit reset boundary, uncancellable focus sessions, and OEM battery-kill survival across Android 8–15.',
-    architectureNotes:
-      'Kotlin + Jetpack Compose (Material 3) with Cairo typography, UsageStatsManager + SYSTEM_ALERT_WINDOW decoupled monitoring, and monotonic elapsedRealtime anti-tamper validation.',
-    challenges:
-      'Enforcing strict app-lock windows across aggressive OEM ROMs without triggering Play Store AccessibilityService rejections.',
-    technologies: ['Android', 'Kotlin', 'Jetpack Compose', 'UsageStatsManager', 'Monotonic Clock'],
-    screenshots: ['/screenshots/3fn.png', '/screenshots/3fn_usage.png'],
-    sandboxType: 'focus-lock',
-    featured: true,
+    ar: {
+      title: 'Activo Store — متجر ملابس إلكتروني',
+      shortTitle: 'Activo Store',
+      deliverableType: 'متجر Shopify',
+      badge: 'شغال لايف',
+      metric: '+5,000 متسوق/شهر',
+      description:
+        'متجر ملابس مصري سريع بواجهة عربي وإنجليزي وطلب مباشر بضغطة واحدة على واتساب.',
+      longDescription:
+        'متجر تجاري متكامل بخطوط مخصصة للعربي والإنجليزي وتجربة موبايل سريعة تقلل الارتداد وتزود الطلبات.',
+      architectureNotes: 'قوالب Shopify Liquid مخصصة مع Tailwind ودعم RTL/LTR.',
+      challenges: 'تحقيق سرعة تحميل تحت ثانيتين رغم صور المنتجات الكتير.',
+    },
   },
   {
     id: 'busmora-ai-saas',
@@ -110,106 +161,166 @@ export const projects: Project[] = [
     title: 'BusMora — AI Marketing Director SaaS',
     shortTitle: 'BusMora',
     category: 'saas',
-    deliverableType: 'AI SaaS Product & GTM',
-    badge: 'MVP Completed · Pre-GTM',
-    metric: '~60% Gross Margin Model',
-    timeline: 'MVP Complete',
-    role: 'Co-Founder · PM & Systems Architect',
+    deliverableType: 'AI SaaS & GTM',
+    badge: 'MVP Complete',
+    metric: '~60% Gross Margin',
+    timeline: 'Pre-GTM',
+    role: 'Co-Founder · PM & Architect',
     status: 'working on',
     is_team: true,
     description:
-      'Egyptian-market AI Marketing Director platform built for SMEs. Architected tiered SaaS pricing (685 / 1,305 / 2,900 EGP), top-up unit economics, and automated campaign workflows.',
+      'Egyptian-market AI Marketing Director for SMEs with tiered EGP pricing and ~60% gross-margin unit economics.',
     longDescription:
-      'Co-founded and architected BusMora as Product Manager & Business Developer alongside two co-founders. Delivered the full MVP, 14-page business & 3-year financial model with ~60% gross-margin unit economics, and localized Egyptian-market AI marketing workflows.',
-    architectureNotes:
-      'Tiered subscription & top-up metering architecture calibrated for local EGP unit economics and LLM inference cost control.',
-    challenges:
-      'Designing localized Egyptian Arabic marketing intelligence that maintains ~60% gross margins at accessible SME price points.',
-    technologies: ['Next.js', 'TypeScript', 'AI Workflows', 'SaaS Pricing', 'Product Strategy'],
+      'Co-founded and architected the MVP, 14-page financial model, tiered subscription & top-up metering, and localized Egyptian Arabic campaign workflows.',
+    architectureNotes: 'Metered AI top-up architecture calibrated for local EGP unit economics.',
+    challenges: 'Delivering Egyptian Arabic marketing intelligence while protecting ~60% margins.',
+    technologies: ['Next.js', 'TypeScript', 'AI Workflows', 'SaaS Pricing'],
     screenshots: [],
     sandboxType: 'kpi-customizer',
     featured: false,
+    ar: {
+      title: 'BusMora — مدير تسويق بالذكاء الاصطناعي',
+      shortTitle: 'BusMora',
+      deliverableType: 'منتج SaaS للـ AI',
+      badge: 'الـ MVP جاهز',
+      metric: 'هامش ربح ~60%',
+      description:
+        'منصة تسويق بالذكاء الاصطناعي للشركات المصرية بباقات وتسعير مدروس بهامش ربح 60%.',
+      longDescription:
+        'شاركت في تأسيسه وبناء الـ MVP وخطة العمل والباقات الشهرية وحملات التسويق بالعامية المصرية.',
+      architectureNotes: 'نظام باقات ورصيد إضافي محسوب بدقة على تكلفة الـ AI.',
+      challenges: 'تقديم محتوى تسويقي مصري مقنع مع الحفاظ على هامش ربح قوي.',
+    },
   },
   {
     id: 'whispyr-ai-dashboard',
     slug: 'whispyr-ai',
-    title: 'Whispyr AI — Dashboard Customization Feature',
+    title: 'Whispyr AI — Modular Dashboard Engine',
     shortTitle: 'Whispyr AI',
     category: 'saas',
-    deliverableType: 'Advanced SaaS Feature',
-    badge: 'Live SaaS Feature',
-    metric: 'Customization Engine',
+    deliverableType: 'SaaS Feature',
+    badge: 'Live SaaS',
+    metric: 'Widget Engine',
     timeline: '2 weeks',
     role: 'Frontend SaaS Engineer',
     status: 'finished',
     is_team: true,
     description:
-      'Engineered the dashboard customization engine for Whispyr AI, an AI real estate platform. Enables brokerages and agents to customize KPI widgets, pipeline metrics, and workspace views.',
+      'Customizable KPI & pipeline workspace built for Whispyr AI real-estate brokerages.',
     longDescription:
-      'Engineered the modular dashboard customization feature for real estate brokerages. Allows teams to tailor their analytics workspace: configuring active KPI widgets, dynamic layout persistence, lead funnel filtering, and custom performance metrics suited to their specific sales workflow.',
-    architectureNotes:
-      'Composable widget registry with persisted user layout schemas, optimistic state updates, and role-aware KPI data fetching.',
-    challenges:
-      'Supporting arbitrary widget combinations and layout persistence without causing layout shifts or redundant API waterfalls.',
-    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'State Management', 'REST APIs'],
+      'Modular dashboard customization engine letting real-estate teams toggle KPI widgets, persist layouts, and filter lead funnels.',
+    architectureNotes: 'Composable widget registry with persisted layout schemas and optimistic state.',
+    challenges: 'Supporting arbitrary widget layouts with zero layout shift or API waterfalls.',
+    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
     screenshots: ['/screenshots/whispyr.png'],
     liveUrl: 'https://www.whispyrai.com/',
     sandboxType: 'kpi-customizer',
     featured: true,
+    ar: {
+      title: 'Whispyr AI — محرك تخصيص لوحة التحكم',
+      shortTitle: 'Whispyr AI',
+      deliverableType: 'ميزة SaaS متقدمة',
+      badge: 'شغال لايف',
+      metric: 'تخصيص الودجات',
+      description:
+        'نظام مرن لشركات العقارات لتخصيص مؤشرات الأداء وترتيب لوحة التحكم حسب شغل كل فريق.',
+      longDescription:
+        'بناء نظام ودجات قابل للتخصيص مع حفظ الترتيب وفلترة العملاء المحتملين في منصة Whispyr AI.',
+      architectureNotes: 'معمارية ودجات مرنة مع حفظ التخطيط وتحديث فوري.',
+      challenges: 'دعم تركيبات متعددة للودجات من غير بطء أو اهتزاز في الواجهة.',
+    },
   },
   {
     id: 'flexcode-landing',
     slug: 'flexcode',
-    title: 'FlexCode Systems — Enterprise B2B Landing UI',
-    shortTitle: 'FlexCode Systems',
+    title: 'FlexCode Systems — B2B Landing UI',
+    shortTitle: 'FlexCode',
     category: 'landing',
-    deliverableType: 'High-Converting Landing Page',
-    badge: 'Live B2B Web',
-    metric: 'Odoo Silver Partner Germany',
+    deliverableType: 'B2B Landing Page',
+    badge: 'Live B2B',
+    metric: 'Odoo Silver DE',
     timeline: '1 week',
-    role: 'Frontend Engineer & Conversion UI',
+    role: 'Frontend & Conversion UI',
     status: 'finished',
     description:
-      'Modern, high-conversion landing page UI engineered for an official Odoo ERP Silver Partner in Germany. Features clean conversion design, interactive ERP comparisons, and seamless booking integration.',
+      'High-conversion B2B site for an official Odoo Silver Partner in Germany with Calendly booking.',
     longDescription:
-      'Crafted a high-credibility corporate landing page for the European B2B market. Implemented interactive comparison matrices, structured 3-step efficiency workflow visualizers, mobile-first responsive layout, and direct appointment scheduling.',
-    architectureNotes:
-      'Next.js App Router static generation with strict Core Web Vitals optimization, modular comparison matrix components, and inline Calendly booking flow.',
-    challenges:
-      'Translating dense enterprise ERP migration offerings into a scannable, high-trust visual hierarchy that drives booked discovery calls.',
-    technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Responsive UI', 'Calendly Integration'],
+      'Enterprise landing architecture with interactive ERP comparison matrices, 3-step workflow visualizers, and direct Calendly scheduling.',
+    architectureNotes: 'Static Next.js App Router with modular comparison matrices and Calendly embed.',
+    challenges: 'Turning dense ERP migration specs into a clean, bookable funnel.',
+    technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Calendly'],
     screenshots: ['/screenshots/flexcode.jpg'],
     liveUrl: 'https://flexcodesys.com/',
     sandboxType: 'b2b-funnel',
     featured: true,
+    ar: {
+      title: 'FlexCode — واجهة شركات B2B بألمانيا',
+      shortTitle: 'FlexCode',
+      deliverableType: 'صفحة هبوط B2B',
+      badge: 'شغال لايف',
+      metric: 'شريك Odoo ألمانيا',
+      description:
+        'صفحة هبوط عالية التحويل لشريك Odoo فضي في ألمانيا مع مقارنات تفاعلية وحجز مباشر.',
+      longDescription:
+        'تصميم وبناء واجهة احترافية للسوق الأوروبي بمصفوفة مقارنة للأنظمة وحجز مواعيد عبر Calendly.',
+      architectureNotes: 'Next.js سريع مع مكونات مقارنة تفاعلية وربط حجز مباشر.',
+      challenges: 'تبسيط تفاصيل أنظمة الـ ERP في واجهة واضحة تشجع على حجز المكالمات.',
+    },
   },
   {
     id: '3d-diagnotix-cbct',
     slug: '3d-diagnotix',
-    title: '3D Diagnotix — Medical CBCT MPR Web Viewer',
-    shortTitle: '3D Diagnotix Viewer',
+    title: '3D Diagnotix — Medical CBCT 3D Viewer',
+    shortTitle: '3D Diagnotix',
     category: 'medical',
-    deliverableType: 'Medical 3D Web System',
-    badge: 'Production Medical 3D',
+    deliverableType: 'Medical 3D Web',
+    badge: 'Medical 3D',
     metric: 'VTK.js & Cornerstone3D',
-    timeline: 'Production Team',
-    role: '3D Web & Full-Stack Engineer',
+    timeline: 'Production',
+    role: '3D Web & Full-Stack',
     status: 'finished',
     is_team: true,
     description:
-      'Dental CBCT Multi-Planar Reconstruction (MPR) 3D viewer built on VTK.js and Cornerstone3D, rendering synchronized Axial, Coronal, and Sagittal viewports backed by Spring Boot & AWS S3.',
+      'Synchronized Axial, Coronal & Sagittal dental CBCT 3D viewports backed by Spring Boot & AWS S3.',
     longDescription:
-      'Engineered interactive medical imaging viewports for dental diagnostics. Synchronized real-time crosshairs across orthogonal MPR planes (Axial, Coronal, Sagittal), integrated DICOM volume streaming from AWS S3 via Java Spring Boot microservices, and optimized GPU texture memory.',
-    architectureNotes:
-      'Cornerstone3D + VTK.js WebGL rendering pipelines coupled with shared world-coordinate crosshair state and chunked DICOM series loading.',
-    challenges:
-      'Keeping three simultaneous WebGL MPR viewports responsive at 60fps while streaming high-resolution volumetric CBCT scans.',
-    technologies: ['Cornerstone3D', 'VTK.js', 'WebGL', 'TypeScript', 'Spring Boot', 'AWS S3'],
+      'Built real-time crosshair-synchronized MPR viewports using VTK.js and Cornerstone3D with chunked DICOM streaming from AWS S3.',
+    architectureNotes: 'Cornerstone3D + VTK.js WebGL pipelines with shared world-coordinate crosshairs.',
+    challenges: 'Keeping three 3D WebGL viewports at 60fps during volumetric DICOM streaming.',
+    technologies: ['Cornerstone3D', 'VTK.js', 'WebGL', 'Spring Boot', 'AWS S3'],
     screenshots: [],
     sandboxType: 'medical-3d',
     featured: true,
+    ar: {
+      title: '3D Diagnotix — عارض أشعة أسنان 3D',
+      shortTitle: '3D Diagnotix',
+      deliverableType: 'نظام طبي 3D',
+      badge: 'إنتاج فعلي',
+      metric: 'VTK.js و Cornerstone3D',
+      description:
+        'عارض أشعة CBCT ثلاثي الأبعاد متزامن في 3 محاور مع بث ملفات DICOM من AWS S3.',
+      longDescription:
+        'تطوير 3 شاشات عرض متزامنة للمحاور الطبية في المتصفح بـ WebGL و VTK.js متصلة بـ Spring Boot.',
+      architectureNotes: 'خط معالجة WebGL مع مزامنة إحداثيات ثلاثية الأبعاد في الوقت الفعلي.',
+      challenges: 'الحفاظ على سلاسة 60fps لثلاث شاشات 3D مع ملفات أشعة كبيرة.',
+    },
   },
 ];
+
+export function localizeProject(p: Project, locale: Locale): Project {
+  if (locale === 'en' || !p.ar) return p;
+  return {
+    ...p,
+    title: p.ar.title,
+    shortTitle: p.ar.shortTitle ?? p.shortTitle,
+    deliverableType: p.ar.deliverableType ?? p.deliverableType,
+    badge: p.ar.badge ?? p.badge,
+    metric: p.ar.metric ?? p.metric,
+    description: p.ar.description,
+    longDescription: p.ar.longDescription,
+    architectureNotes: p.ar.architectureNotes ?? p.architectureNotes,
+    challenges: p.ar.challenges ?? p.challenges,
+  };
+}
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
