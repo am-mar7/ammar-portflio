@@ -101,6 +101,24 @@ export default function ProjectDetailApp({ window: win }: Props) {
         {/* Sandbox or Screenshot Hero */}
         {tab === 'demo' && project.sandboxType ? (
           <ProjectSandbox type={project.sandboxType} />
+        ) : project.category === 'mobile' && project.screenshots.length > 0 ? (
+          <div className="flex flex-wrap items-center justify-center gap-6 rounded-2xl border border-white/10 bg-zinc-900/70 p-6">
+            {project.screenshots.map((src, idx) => (
+              <div
+                key={src}
+                className="relative h-[420px] aspect-[393/852] overflow-hidden rounded-[26px] border-4 border-zinc-800 bg-black shadow-2xl ring-1 ring-white/15"
+              >
+                <Image
+                  src={src}
+                  alt={`${project.title} screen ${idx + 1}`}
+                  fill
+                  className="object-contain"
+                  sizes="220px"
+                  priority={idx === 0}
+                />
+              </div>
+            ))}
+          </div>
         ) : (
           <div
             className={cn(

@@ -87,7 +87,37 @@ export default function ProjectsApp() {
           >
             <div>
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-zinc-950 border border-white/10 shadow-lg">
-                {p.screenshots?.[0] ? (
+                {p.category === 'mobile' && p.screenshots.length > 0 ? (
+                  <div className="relative flex h-full w-full items-center justify-center gap-4 bg-linear-to-br from-zinc-900 via-zinc-950 to-zinc-900 px-6 py-4">
+                    <div className="absolute inset-0 overflow-hidden">
+                      <Image
+                        src={p.screenshots[0]}
+                        alt=""
+                        fill
+                        aria-hidden
+                        className="scale-125 object-cover opacity-25 blur-2xl saturate-150"
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                      />
+                    </div>
+                    {p.screenshots.slice(0, 2).map((src, idx) => (
+                      <div
+                        key={src}
+                        className={cn(
+                          'relative z-10 h-full aspect-[393/852] overflow-hidden rounded-[18px] border-2 border-white/20 bg-black shadow-2xl transition-transform duration-500',
+                          idx === 0 ? '-rotate-2 group-hover:rotate-0 group-hover:scale-105' : 'rotate-2 group-hover:rotate-0 group-hover:scale-105'
+                        )}
+                      >
+                        <Image
+                          src={src}
+                          alt={`${p.shortTitle || p.title} screen ${idx + 1}`}
+                          fill
+                          className="object-contain"
+                          sizes="180px"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                ) : p.screenshots?.[0] ? (
                   <>
                     <div className="absolute inset-0 overflow-hidden">
                       <Image
@@ -117,27 +147,40 @@ export default function ProjectsApp() {
                   </div>
                 )}
 
-                <div className="absolute left-3 top-3 z-10 flex items-center gap-2">
-                  <span className="rounded-lg bg-zinc-950/80 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-md border border-white/20 shadow-md">
+                <div className="absolute left-3 top-3 z-20 flex items-center gap-2">
+                  <span className="rounded-lg bg-zinc-950/85 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md border border-white/15 shadow-md">
                     {p.badge}
                   </span>
                 </div>
 
                 {p.featured && (
-                  <span className="absolute right-3 top-3 z-10 inline-flex items-center gap-1 rounded-lg bg-sky-500/90 px-2.5 py-1 text-[10px] font-semibold text-white shadow-md backdrop-blur">
-                    <Star className="h-3 w-3 fill-current text-white" /> Interactive Demo
+                  <span className="absolute right-3 top-3 z-20 inline-flex items-center gap-1 rounded-lg bg-sky-500/90 px-2 py-0.5 text-[10px] font-semibold text-white shadow-md backdrop-blur">
+                    <Star className="h-2.5 w-2.5 fill-current text-white" /> Demo
                   </span>
                 )}
 
-                <div className="absolute inset-x-3 bottom-3 z-10 flex items-end justify-between gap-2">
-                  <span className="rounded-md bg-black/70 px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-zinc-300 backdrop-blur-md border border-white/10">
+                {p.category !== 'mobile' && (
+                  <div className="absolute inset-x-3 bottom-3 z-20 flex items-end justify-between gap-2">
+                    <span className="rounded-md bg-black/70 px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-zinc-300 backdrop-blur-md border border-white/10">
+                      {p.deliverableType}
+                    </span>
+                    <span className="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-mono font-medium text-emerald-300 backdrop-blur-md border border-emerald-500/40 shadow-sm">
+                      {p.metric}
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              {p.category === 'mobile' && (
+                <div className="mt-2.5 flex items-center justify-between gap-2 px-1">
+                  <span className="rounded-md bg-white/5 px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-zinc-400 border border-white/10">
                     {p.deliverableType}
                   </span>
-                  <span className="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-mono font-medium text-emerald-300 backdrop-blur-md border border-emerald-500/40 shadow-sm">
+                  <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-mono font-medium text-emerald-300 border border-emerald-500/30">
                     {p.metric}
                   </span>
                 </div>
-              </div>
+              )}
 
               <div className="mt-4 px-1">
                 <div className="flex items-start justify-between gap-2">
