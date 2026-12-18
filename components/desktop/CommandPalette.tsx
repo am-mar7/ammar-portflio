@@ -16,7 +16,9 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { useDesktopStore } from '@/stores/desktopStore';
-import { projects } from '@/lib/data/projects';
+import { useLocaleStore } from '@/stores/localeStore';
+import { COPY } from '@/lib/i18n/translations';
+import { projects, localizeProject } from '@/lib/data/projects';
 import { playUiTick } from '@/lib/utils/sound';
 
 interface PaletteItem {
@@ -38,6 +40,8 @@ export default function CommandPalette() {
     viewMode,
     soundEnabled,
   } = useDesktopStore();
+  const locale = useLocaleStore((s) => s.locale);
+  const copy = COPY[locale];
 
   const [query, setQuery] = useState('');
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -56,18 +60,21 @@ export default function CommandPalette() {
   }, [spotlightOpen, setSpotlightOpen]);
 
   const items: PaletteItem[] = useMemo(() => {
-    const projectItems: PaletteItem[] = projects.map((p) => ({
-      id: `proj-${p.id}`,
-      title: p.title,
-      subtitle: `${p.deliverableType} · ${p.metric}`,
-      group: 'Projects',
-      keywords: `${p.title} ${p.technologies.join(' ')} ${p.category} ${p.description}`.toLowerCase(),
-      icon: Layers,
-      action: () => {
-        openWindow('project-detail', { projectId: p.id, project: p });
-        setSpotlightOpen(false);
-      },
-    }));
+    const projectItems: PaletteItem[] = projects.map((raw) => {
+      const p = localizeProject(raw, locale);
+      return {
+        id: `proj-${p.id}`,
+        title: p.title,
+        subtitle: `${p.deliverableType} · ${p.metric}`,
+        group: 'Projects',
+        keywords: `${p.title} ${p.technologies.join(' ')} ${p.category} ${p.description}`.toLowerCase(),
+        icon: Layers,
+        action: () => {
+          openWindow('project-detail', { projectId: p.id, project: raw });
+          setSpotlightOpen(false);
+        },
+      };
+    });
 
     const appItems: PaletteItem[] = [
       {
@@ -190,7 +197,7 @@ export default function CommandPalette() {
     ];
 
     return [...projectItems, ...appItems, ...quickActions];
-  }, [openWindow, setSpotlightOpen, toggleViewMode, viewMode, copiedEmail]);
+  }, [openWindow, setSpotlightOpen, toggleViewMode, viewMode, copiedEmail, locale]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -220,7 +227,7 @@ export default function CommandPalette() {
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search projects (Darb, Activo, 3D), skills (Next.js, VTK), or actions…"
+            placeholder={copy.searchPlaceholder}
             className="w-full bg-transparent text-sm text-white outline-none placeholder:text-zinc-500"
           />
           <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">

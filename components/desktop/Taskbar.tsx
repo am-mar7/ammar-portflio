@@ -1,29 +1,13 @@
 'use client';
 
 import { useDesktopStore } from '@/stores/desktopStore';
+import { useLocaleStore } from '@/stores/localeStore';
+import { COPY } from '@/lib/i18n/translations';
 import { AppId } from '@/types/window';
 import { cn } from '@/lib/utils';
-import {
-  Layers,
-  Sparkles,
-  ShieldCheck,
-  Terminal,
-  FileText,
-  Mail,
-  Search,
-  LucideIcon,
-} from 'lucide-react';
+import { Layers, Sparkles, ShieldCheck, Terminal, FileText, Mail, Search, LucideIcon } from 'lucide-react';
 import { WhatsappIcon } from '@/components/WhatsappIcon';
 import { playUiTick } from '@/lib/utils/sound';
-
-const APP_META: Record<string, { label: string; Icon: LucideIcon }> = {
-  projects: { label: 'Selected Work', Icon: Layers },
-  services: { label: 'Services & Offers', Icon: Sparkles },
-  about: { label: 'Proof & Story', Icon: ShieldCheck },
-  skills: { label: 'Skills Terminal', Icon: Terminal },
-  resume: { label: 'Resume.pdf', Icon: FileText },
-  contact: { label: 'Contact', Icon: Mail },
-};
 
 const DOCK_APPS: AppId[] = ['projects', 'services', 'about', 'skills', 'resume', 'contact'];
 
@@ -38,6 +22,17 @@ export default function Taskbar() {
     setSpotlightOpen,
     soundEnabled,
   } = useDesktopStore();
+  const locale = useLocaleStore((s) => s.locale);
+  const t = COPY[locale];
+
+  const APP_META: Record<string, { label: string; Icon: LucideIcon }> = {
+    projects: { label: t.nav.work, Icon: Layers },
+    services: { label: t.nav.services, Icon: Sparkles },
+    about: { label: t.nav.story, Icon: ShieldCheck },
+    skills: { label: t.nav.skills, Icon: Terminal },
+    resume: { label: t.nav.resume, Icon: FileText },
+    contact: { label: t.nav.contact, Icon: Mail },
+  };
 
   const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '+201023134890').replace(/[^0-9]/g, '');
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
@@ -94,10 +89,9 @@ export default function Taskbar() {
 
       <div className="mx-0.5 h-8 w-px self-center bg-white/10" />
 
-      {/* Spotlight Button */}
       <button
         type="button"
-        title="Command Palette (⌘K)"
+        title="Spotlight (⌘K)"
         onClick={() => {
           playUiTick(soundEnabled, 'soft');
           setSpotlightOpen(true);
@@ -106,21 +100,20 @@ export default function Taskbar() {
       >
         <Search className="h-5 w-5" strokeWidth={1.8} />
         <span className="pointer-events-none absolute -top-10 rounded-lg border border-white/15 bg-zinc-900 px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-lg backdrop-blur-md transition-opacity group-hover:opacity-100 whitespace-nowrap">
-          Spotlight (⌘K)
+          ⌘K
         </span>
       </button>
 
-      {/* WhatsApp DM Button */}
       <a
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        title="Instant WhatsApp DM"
+        title={t.nav.whatsapp}
         className="group relative flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400 ring-1 ring-emerald-500/30 transition-all duration-200 hover:scale-110 hover:-translate-y-1 hover:bg-emerald-500/30"
       >
         <WhatsappIcon className="h-5 w-5" />
         <span className="pointer-events-none absolute -top-10 rounded-lg border border-white/15 bg-zinc-900 px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-lg backdrop-blur-md transition-opacity group-hover:opacity-100 whitespace-nowrap">
-          Instant WhatsApp DM
+          {t.nav.whatsapp}
         </span>
       </a>
     </div>

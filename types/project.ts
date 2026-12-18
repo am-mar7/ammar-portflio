@@ -32,4 +32,15 @@ export interface Project {
   challenges?: string;
   sandboxType?: ProjectSandboxType;
   featured: boolean;
+  ar?: {
+    title: string;
+    shortTitle?: string;
+    deliverableType?: string;
+    badge?: string;
+    metric?: string;
+    description: string;
+    longDescription: string;
+    architectureNotes?: string;
+    challenges?: string;
+  };
 }
