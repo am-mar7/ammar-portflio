@@ -80,10 +80,10 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    id: 'detox-lock-android',
-    slug: 'detox-lock',
-    title: 'DetoxLock — Anti-Tamper Android Focus & App Blocker',
-    shortTitle: 'DetoxLock',
+    id: '3fn-focus-app',
+    slug: '3fn',
+    title: '3fn — Arabic-First Android Focus & App Blocker',
+    shortTitle: '3fn',
     category: 'mobile',
     deliverableType: 'Native Android Focus System',
     badge: 'Google Play Ready · 39/39 Tests',
@@ -92,15 +92,15 @@ export const projects: Project[] = [
     role: 'Android Systems & Product Engineer',
     status: 'finished',
     description:
-      'Google Play policy-safe digital wellbeing blocker built without AccessibilityService. Uses a decoupled 400ms/15s Scout-Accountant loop, monotonic clock anti-tamper checks, and OEM survival safeguards.',
+      'Calm, honest digital boundaries for Android (Kotlin + Jetpack Compose). Built without AccessibilityService using a decoupled 400ms/15s Scout-Accountant loop, monotonic clock anti-tamper checks, and Arabic-first UX.',
     longDescription:
-      'Engineered an Android focus enforcement app that passes strict Play Store review without Accessibility permissions. Features a decoupled 400ms foreground scout and 15s usage accountant, monotonic uptime anti-tamper clock verification, hardcoded social media & Lite app protection, and full browser allowlist exemptions.',
+      'Engineered an Android digital-wellbeing & focus enforcement app (com.lab.afn) that passes strict Play Store review without Accessibility permissions. Features a 4-step reality-check onboarding, 08:00 daily limit reset boundary, uncancellable focus sessions, and OEM battery-kill survival across Android 8–15.',
     architectureNotes:
-      'Decoupled UsageStatsManager scout/accountant background loop, monotonic elapsedRealtime clock validation, and OEM battery-kill survival UX.',
+      'Kotlin + Jetpack Compose (Material 3) with Cairo typography, UsageStatsManager + SYSTEM_ALERT_WINDOW decoupled monitoring, and monotonic elapsedRealtime anti-tamper validation.',
     challenges:
-      'Enforcing strict app-lock windows across aggressive Chinese OEM ROMs (Infinix XOS, Xiaomi) without triggering Play Store AccessibilityService rejections.',
-    technologies: ['Android', 'Kotlin', 'UsageStatsManager', 'Monotonic Clock', 'Unit Testing'],
-    screenshots: [],
+      'Enforcing strict app-lock windows across aggressive OEM ROMs without triggering Play Store AccessibilityService rejections.',
+    technologies: ['Android', 'Kotlin', 'Jetpack Compose', 'UsageStatsManager', 'Monotonic Clock'],
+    screenshots: ['/screenshots/3fn.png', '/screenshots/3fn_usage.png'],
     sandboxType: 'focus-lock',
     featured: true,
   },

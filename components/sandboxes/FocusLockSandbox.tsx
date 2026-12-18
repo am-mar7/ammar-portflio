@@ -22,7 +22,7 @@ export default function FocusLockSandbox() {
             <Shield className="h-3 w-3" /> 0-Accessibility Policy-Safe Loop
           </span>
           <h3 className="mt-1.5 text-base font-semibold text-white">
-            DetoxLock 400ms Scout &amp; Monotonic Anti-Tamper
+            3fn — 400ms Scout &amp; Monotonic Anti-Tamper
           </h3>
         </div>
 

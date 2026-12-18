@@ -55,7 +55,7 @@ export default function SkillsApp() {
     let output = '';
     if (cmd === 'help') {
       output =
-        'Available commands: projects, open <slug> (darb | activo-store | flexcode | whispyr-ai | 3d-diagnotix), resume, services, contact, whoami, clear';
+        'Available commands: projects, open <slug> (darb | polyvector | 3fn | activo-store | flexcode | whispyr-ai | 3d-diagnotix), resume, services, contact, whoami, clear';
     } else if (cmd === 'whoami') {
       output = 'Ammar Alaa — Product Engineer & Software Architect (Cairo, GMT+2).';
     } else if (cmd === 'projects') {
