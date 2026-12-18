@@ -1,25 +1,21 @@
 'use client';
 
+import { useState } from 'react';
 import Image from 'next/image';
 import { WindowState } from '@/types/window';
 import { getProjectAccent } from '@/lib/data/projects';
 import { cn } from '@/lib/utils';
-import { ExternalLink, Code } from 'lucide-react';
+import { ExternalLink, Code, Play, ImageIcon } from 'lucide-react';
 import { Project } from '@/types/project';
-
-interface ExtendedProject extends Project {
-  status?: string;
-  is_team?: boolean;
-  role?: string;
-}
+import ProjectSandbox from '@/components/sandboxes/ProjectSandbox';
 
 interface Props {
   window: WindowState;
 }
 
 export default function ProjectDetailApp({ window: win }: Props) {
-  const metaProject = win.meta?.project as ExtendedProject | undefined;
-  const project = metaProject as ExtendedProject | undefined;
+  const project = win.meta?.project as Project | undefined;
+  const [tab, setTab] = useState<'demo' | 'preview'>(project?.sandboxType ? 'demo' : 'preview');
 
   if (!project) {
     return (
@@ -30,54 +26,35 @@ export default function ProjectDetailApp({ window: win }: Props) {
   }
 
   return (
-    <div className="h-full overflow-y-auto bg-zinc-950 text-white font-mono selection:bg-sky-500 selection:text-white">
-      {/* Hero */}
-      <div
-        className={cn(
-          'relative aspect-[21/9] overflow-hidden bg-gradient-to-br shadow-inner',
-          getProjectAccent(project.id),
-        )}
-      >
-        {project.screenshots?.[0] ? (
-          <>
-            <Image
-              src={project.screenshots[0]}
-              alt=""
-              fill
-              aria-hidden
-              className="scale-110 object-cover opacity-50 blur-2xl saturate-150"
-              sizes="100vw"
-            />
-            <div className="absolute inset-0 bg-zinc-950/30" />
-            <Image
-              src={project.screenshots[0]}
-              alt={project.title}
-              fill
-              className="object-contain p-4"
-              sizes="100vw"
-              priority
-            />
-          </>
-        ) : (
-          <div className="flex h-full w-full items-center justify-center text-5xl font-bold tracking-tight">
-            {project.title.slice(0, 2).toUpperCase()}
-          </div>
-        )}
-      </div>
-
-      <div className="p-6">
-        <div className="flex items-start justify-between gap-4">
+    <div className="h-full overflow-y-auto bg-zinc-950 text-white selection:bg-sky-500 selection:text-white">
+      <div className="p-6 space-y-6">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-white/10 pb-5">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-white">{project.title}</h1>
-            <p className="mt-1 text-sm text-white/60">{project.description}</p>
+            <div className="flex flex-wrap items-center gap-2 mb-2">
+              <span className="rounded-full border border-sky-500/30 bg-sky-500/15 px-2.5 py-0.5 font-mono text-[11px] text-sky-300">
+                {project.deliverableType}
+              </span>
+              <span className="rounded-full border border-emerald-500/30 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[11px] text-emerald-300">
+                {project.metric}
+              </span>
+              {project.timeline && (
+                <span className="font-mono text-[11px] text-zinc-400">· {project.timeline}</span>
+              )}
+            </div>
+            <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              {project.title}
+            </h1>
+            <p className="mt-1.5 text-sm text-zinc-400">{project.description}</p>
           </div>
+
           <div className="flex shrink-0 items-center gap-2">
             {project.githubUrl && (
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-white/80 transition-all hover:bg-white/10 hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/80 transition-all hover:bg-white/10 hover:text-white"
               >
                 <Code className="h-3.5 w-3.5" /> Code
               </a>
@@ -87,97 +64,131 @@ export default function ProjectDetailApp({ window: win }: Props) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-sky-500/20 px-2.5 py-1 text-xs text-sky-300 transition-all hover:bg-sky-500/30"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-white transition-all hover:bg-sky-400"
               >
-                <ExternalLink className="h-3.5 w-3.5" /> Live
+                <ExternalLink className="h-3.5 w-3.5" /> Live Site
               </a>
             )}
           </div>
         </div>
 
-        {(project.status || project.is_team) && (
-          <div className="mt-3 flex flex-wrap gap-2">
-            {project.status && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-xs text-white/70">
-                <span
-                  className={cn(
-                    'h-1.5 w-1.5 rounded-full',
-                    project.status === 'finished' && 'bg-emerald-500',
-                    project.status === 'working on' && 'bg-amber-500',
-                    project.status === 'on maintenance' && 'bg-cyan-500',
-                  )}
+        {/* Toggle between Interactive Sandbox & Screenshot */}
+        {project.sandboxType && project.screenshots.length > 0 && (
+          <div className="inline-flex rounded-xl border border-white/10 bg-zinc-900 p-1">
+            <button
+              type="button"
+              onClick={() => setTab('demo')}
+              className={cn(
+                'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all',
+                tab === 'demo' ? 'bg-sky-500 text-white shadow' : 'text-zinc-400 hover:text-white'
+              )}
+            >
+              <Play className="h-3.5 w-3.5" /> Interactive Demo
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab('preview')}
+              className={cn(
+                'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all',
+                tab === 'preview' ? 'bg-sky-500 text-white shadow' : 'text-zinc-400 hover:text-white'
+              )}
+            >
+              <ImageIcon className="h-3.5 w-3.5" /> Screenshot
+            </button>
+          </div>
+        )}
+
+        {/* Sandbox or Screenshot Hero */}
+        {tab === 'demo' && project.sandboxType ? (
+          <ProjectSandbox type={project.sandboxType} />
+        ) : (
+          <div
+            className={cn(
+              'relative aspect-[21/9] overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br shadow-inner',
+              getProjectAccent(project.id)
+            )}
+          >
+            {project.screenshots?.[0] ? (
+              <>
+                <Image
+                  src={project.screenshots[0]}
+                  alt=""
+                  fill
+                  aria-hidden
+                  className="scale-110 object-cover opacity-50 blur-2xl saturate-150"
+                  sizes="100vw"
                 />
-                <span className="capitalize">{project.status}</span>
-              </span>
-            )}
-            {project.is_team && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-sky-500/20 bg-sky-500/10 px-2.5 py-0.5 text-xs text-sky-400">
-                Team Project {project.role && `(${project.role})`}
-              </span>
+                <div className="absolute inset-0 bg-zinc-950/30" />
+                <Image
+                  src={project.screenshots[0]}
+                  alt={project.title}
+                  fill
+                  className="object-contain p-4"
+                  sizes="100vw"
+                  priority
+                />
+              </>
+            ) : (
+              <div className="flex h-full w-full items-center justify-center text-4xl font-bold tracking-tight">
+                {project.shortTitle}
+              </div>
             )}
           </div>
         )}
 
-        <p className="mt-6 border-t border-white/5 pt-4 text-sm leading-6 text-white/80">
-          {project.longDescription}
-        </p>
+        {/* Overview & Engineering Notes */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
+          <div className="md:col-span-2 space-y-5">
+            <section>
+              <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400">
+                Overview &amp; Outcome
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-300">{project.longDescription}</p>
+            </section>
 
-        <section className="mt-6">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-white/50">Stack</h2>
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {project.technologies.map((t) => (
-              <span key={t} className="rounded-md border border-white/5 bg-white/10 px-2 py-0.5 text-xs text-white/90">
-                {t}
-              </span>
-            ))}
+            {project.architectureNotes && (
+              <section>
+                <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400">
+                  Architecture
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-300">{project.architectureNotes}</p>
+              </section>
+            )}
+
+            {project.challenges && (
+              <section>
+                <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400">
+                  Key Engineering Challenge
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-300">{project.challenges}</p>
+              </section>
+            )}
           </div>
-        </section>
 
-        {project.architectureNotes && (
-          <section className="mt-6">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-white/50">Architecture</h2>
-            <p className="mt-2 text-sm leading-6 text-white/75">{project.architectureNotes}</p>
-          </section>
-        )}
-
-        {project.challenges && (
-          <section className="mt-6">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-white/50">Challenges</h2>
-            <p className="mt-2 text-sm leading-6 text-white/75">{project.challenges}</p>
-          </section>
-        )}
-
-        {project.screenshots && project.screenshots.length > 1 && (
-          <section className="mt-6">
-            <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-white/50">
-              Screenshots
-            </h2>
-            <div className="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory">
-              {project.screenshots.map((src, i) => (
-                <div
-                  key={i}
-                  className="relative h-48 w-80 shrink-0 snap-start overflow-hidden rounded-lg border border-white/10 bg-white/5"
-                >
-                  <Image
-                    src={src}
-                    alt=""
-                    fill
-                    aria-hidden
-                    className="scale-110 object-cover opacity-30 blur-xl"
-                    sizes="320px"
-                  />
-                  <Image
-                    src={src}
-                    alt={`${project.title} screenshot ${i + 1}`}
-                    fill
-                    className="object-contain p-1.5"
-                    sizes="320px"
-                  />
-                </div>
-              ))}
+          <div className="space-y-4 rounded-2xl border border-white/10 bg-zinc-900/60 p-4 h-fit">
+            {project.role && (
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Role</div>
+                <div className="mt-0.5 text-xs font-medium text-white">{project.role}</div>
+              </div>
+            )}
+            <div>
+              <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 mb-2">
+                Tech Stack
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {project.technologies.map((t) => (
+                  <span
+                    key={t}
+                    className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[11px] text-zinc-200"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
             </div>
-          </section>
-        )}
+          </div>
+        </div>
       </div>
     </div>
   );

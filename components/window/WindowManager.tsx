@@ -2,7 +2,7 @@
 
 import { ComponentType } from 'react';
 import { AnimatePresence } from 'framer-motion';
-import { useDesktopStore } from '@/stores/desktopStore';
+import { useDesktopStore, APP_TITLES } from '@/stores/desktopStore';
 import { AppId, WindowState } from '@/types/window';
 import { useIsMobile } from '@/hooks/useMediaQuery';
 import Window from './Window';
@@ -25,16 +25,6 @@ const APPS: Record<AppId, ComponentType<{ window: WindowState }>> = {
   contact: ContactApp,
 };
 
-const TITLES: Record<AppId, string> = {
-  about: 'Proof & Story — Ammar',
-  projects: 'Selected Work',
-  'project-detail': 'Project Details',
-  services: 'Services & Capabilities',
-  skills: 'Skills — Terminal',
-  resume: 'Resume.pdf',
-  contact: 'New Message',
-};
-
 export default function WindowManager() {
   const windows = useDesktopStore((s) => s.windows);
   const focusedWindowId = useDesktopStore((s) => s.focusedWindowId);
@@ -44,7 +34,10 @@ export default function WindowManager() {
     const visible = windows.find((w) => w.id === focusedWindowId && !w.isMinimized);
     if (!visible) return null;
     const App = APPS[visible.appId];
-    const titled: WindowState = { ...visible, title: TITLES[visible.appId] ?? visible.title };
+    const titled: WindowState = {
+      ...visible,
+      title: visible.title || APP_TITLES[visible.appId],
+    };
     return (
       <AnimatePresence>
         <MobileWindow key={titled.id} window={titled}>
@@ -55,16 +48,19 @@ export default function WindowManager() {
   }
 
   return (
-    <>
+    <AnimatePresence>
       {windows.map((win) => {
         const App = APPS[win.appId];
-        const titled: WindowState = { ...win, title: TITLES[win.appId] ?? win.title };
+        const titled: WindowState = {
+          ...win,
+          title: win.title || APP_TITLES[win.appId],
+        };
         return (
           <Window key={win.id} window={titled}>
             <App window={titled} />
           </Window>
         );
       })}
-    </>
+    </AnimatePresence>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "@/styles/globals.css";
 
 const geistSans = Geist({
@@ -12,9 +12,22 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-display",
+  weight: "400",
+  subsets: ["latin"],
+});
+
+const ibmPlexArabic = IBM_Plex_Sans_Arabic({
+  variable: "--font-arabic",
+  weight: ["400", "500", "600", "700"],
+  subsets: ["arabic"],
+});
+
 export const metadata: Metadata = {
-  title: "AmmarOS — Portfolio",
-  description: "A desktop-OS-styled portfolio by Ammar.",
+  title: "AmmarOS — Ammar Alaa | Product Engineer & Software Architect",
+  description:
+    "Interactive desktop-OS portfolio & editorial dossier of Ammar Alaa: e-commerce storefronts, mobile SaaS, customizable dashboards, and 3D WebGL medical systems.",
 };
 
 export default function RootLayout({
@@ -25,9 +38,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${ibmPlexArabic.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full overflow-hidden bg-black">{children}</body>
+      <body className="min-h-full overflow-hidden bg-black font-sans">{children}</body>
     </html>
   );
 }

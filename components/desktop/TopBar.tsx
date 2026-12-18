@@ -1,0 +1,147 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { Search, BookOpen, Monitor, Volume2, VolumeX, Layers, Sparkles, FileText } from 'lucide-react';
+import { useDesktopStore } from '@/stores/desktopStore';
+import { playUiTick } from '@/lib/utils/sound';
+import { cn } from '@/lib/utils';
+
+export default function TopBar() {
+  const {
+    viewMode,
+    toggleViewMode,
+    setSpotlightOpen,
+    openWindow,
+    soundEnabled,
+    toggleSound,
+  } = useDesktopStore();
+
+  const [cairoTime, setCairoTime] = useState('');
+
+  useEffect(() => {
+    const update = () => {
+      setCairoTime(
+        new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Africa/Cairo',
+          hour: '2-digit',
+          minute: '2-digit',
+        }).format(new Date())
+      );
+    };
+    update();
+    const id = setInterval(update, 30_000);
+    return () => clearInterval(id);
+  }, []);
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 flex h-9 items-center justify-between border-b border-white/10 bg-zinc-950/75 px-3 sm:px-4 text-xs text-white/85 backdrop-blur-2xl select-none">
+      {/* Left: Brand & Quick Nav */}
+      <div className="flex items-center gap-1 sm:gap-3">
+        <button
+          type="button"
+          onClick={() => {
+            if (viewMode === 'reader') toggleViewMode();
+          }}
+          className="flex items-center gap-1.5 rounded-md px-2 py-1 font-semibold tracking-tight text-white hover:bg-white/10 transition-colors"
+        >
+          <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span>
+            Ammar<span className="text-sky-400">OS</span>
+          </span>
+        </button>
+
+        <nav className="hidden md:flex items-center gap-0.5 text-[11px] text-white/70">
+          <button
+            type="button"
+            onClick={() => {
+              playUiTick(soundEnabled, 'open');
+              openWindow('projects');
+            }}
+            className="inline-flex items-center gap-1 rounded-md px-2 py-1 hover:bg-white/10 hover:text-white transition-colors"
+          >
+            <Layers className="h-3 w-3 text-sky-400" /> Work
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              playUiTick(soundEnabled, 'open');
+              openWindow('services');
+            }}
+            className="inline-flex items-center gap-1 rounded-md px-2 py-1 hover:bg-white/10 hover:text-white transition-colors"
+          >
+            <Sparkles className="h-3 w-3 text-amber-400" /> Services
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              playUiTick(soundEnabled, 'open');
+              openWindow('resume');
+            }}
+            className="inline-flex items-center gap-1 rounded-md px-2 py-1 hover:bg-white/10 hover:text-white transition-colors"
+          >
+            <FileText className="h-3 w-3 text-emerald-400" /> Resume.pdf
+          </button>
+        </nav>
+      </div>
+
+      {/* Center: Spotlight trigger */}
+      <button
+        type="button"
+        onClick={() => {
+          playUiTick(soundEnabled, 'soft');
+          setSpotlightOpen(true);
+        }}
+        className="hidden sm:flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-[11px] text-white/60 transition-all hover:border-white/20 hover:bg-white/10 hover:text-white"
+      >
+        <Search className="h-3 w-3 text-sky-400" />
+        <span>Jump to project, skill, or action…</span>
+        <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-white/80">
+          ⌘K
+        </kbd>
+      </button>
+
+      {/* Right: Mode switch, sound, clock */}
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={() => {
+            playUiTick(soundEnabled, 'soft');
+            toggleViewMode();
+          }}
+          title={viewMode === 'os' ? 'Switch to clean scrolling Reader View' : 'Switch to interactive AmmarOS'}
+          className={cn(
+            'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition-all',
+            viewMode === 'reader'
+              ? 'border-sky-400/50 bg-sky-500/20 text-sky-300 hover:bg-sky-500/30'
+              : 'border-white/15 bg-white/5 text-white/85 hover:bg-white/15'
+          )}
+        >
+          {viewMode === 'os' ? (
+            <>
+              <BookOpen className="h-3 w-3 text-sky-400" />
+              <span>Reader View</span>
+            </>
+          ) : (
+            <>
+              <Monitor className="h-3 w-3 text-sky-400" />
+              <span>OS Mode</span>
+            </>
+          )}
+        </button>
+
+        <button
+          type="button"
+          onClick={toggleSound}
+          title={soundEnabled ? 'Mute UI sounds' : 'Enable subtle UI sounds'}
+          className="hidden sm:inline-flex h-6 w-6 items-center justify-center rounded-md text-white/60 hover:bg-white/10 hover:text-white transition-colors"
+        >
+          {soundEnabled ? <Volume2 className="h-3.5 w-3.5 text-sky-400" /> : <VolumeX className="h-3.5 w-3.5" />}
+        </button>
+
+        <span className="hidden lg:inline font-mono text-[11px] text-white/50">
+          Cairo {cairoTime || 'GMT+2'}
+        </span>
+      </div>
+    </header>
+  );
+}
