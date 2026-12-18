@@ -5,7 +5,7 @@ import { projects } from '@/lib/data/projects';
 import { useDesktopStore } from '@/stores/desktopStore';
 import { playUiTick } from '@/lib/utils/sound';
 
-const TIMELINE_SLUGS = ['darb', 'polyvector', 'detox-lock', 'activo-store', '3d-diagnotix'];
+const TIMELINE_SLUGS = ['darb', 'polyvector', '3fn', 'activo-store', '3d-diagnotix'];
 
 export default function ShipTimeline() {
   const { openWindow, soundEnabled } = useDesktopStore();
