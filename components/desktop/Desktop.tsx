@@ -7,6 +7,8 @@ import { useIsMobile } from '@/hooks/useMediaQuery';
 import { useBootSequence } from '@/hooks/useBootSequence';
 import { useUrlSync } from '@/hooks/useUrlSync';
 import { useDesktopStore } from '@/stores/desktopStore';
+import { useLocaleStore } from '@/stores/localeStore';
+import { COPY } from '@/lib/i18n/translations';
 import { AppId } from '@/types/window';
 import Wallpaper from './Wallpaper';
 import BootScreen from './BootScreen';
@@ -18,19 +20,7 @@ import CommandPalette from './CommandPalette';
 import MobileHome from '../mobile/MobileHome';
 import WindowManager from '@/components/window/WindowManager';
 import ReaderModeView from '@/components/reader/ReaderModeView';
-
-const DESKTOP_ICONS: (
-  | { appId: AppId; label: string; Icon: LucideIcon; badge?: string }
-  | { appId: 'whatsapp'; label: string; Icon: typeof WhatsappIcon }
-)[] = [
-  { appId: 'projects', label: 'Selected Work', Icon: Layers, badge: 'Start' },
-  { appId: 'services', label: 'Services & Offers', Icon: Sparkles },
-  { appId: 'about', label: 'Proof & Story', Icon: ShieldCheck },
-  { appId: 'skills', label: 'Skills Terminal', Icon: Terminal },
-  { appId: 'resume', label: 'Resume.pdf', Icon: FileText },
-  { appId: 'contact', label: 'New Message', Icon: Mail },
-  { appId: 'whatsapp', label: 'Instant DM', Icon: WhatsappIcon },
-];
+import MagneticCursor from '@/components/creative/MagneticCursor';
 
 function UrlSyncBridge() {
   useUrlSync();
@@ -42,9 +32,24 @@ export default function Desktop() {
   const isMobile = useIsMobile();
   const viewMode = useDesktopStore((s) => s.viewMode);
   const windows = useDesktopStore((s) => s.windows);
+  const locale = useLocaleStore((s) => s.locale);
+  const t = COPY[locale];
   const { skipBoot } = useBootSequence(() => setBooted(true));
 
   const hasOpenWindow = windows.some((w) => !w.isMinimized);
+
+  const DESKTOP_ICONS: (
+    | { appId: AppId; label: string; Icon: LucideIcon; badge?: string }
+    | { appId: 'whatsapp'; label: string; Icon: typeof WhatsappIcon }
+  )[] = [
+    { appId: 'projects', label: t.nav.work, Icon: Layers, badge: locale === 'ar' ? 'ابدأ' : 'Start' },
+    { appId: 'services', label: t.nav.services, Icon: Sparkles },
+    { appId: 'about', label: t.nav.story, Icon: ShieldCheck },
+    { appId: 'skills', label: t.nav.skills, Icon: Terminal },
+    { appId: 'resume', label: t.nav.resume, Icon: FileText },
+    { appId: 'contact', label: t.nav.contact, Icon: Mail },
+    { appId: 'whatsapp', label: t.nav.whatsapp, Icon: WhatsappIcon },
+  ];
 
   const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '+201023134890').replace(/[^0-9]/g, '');
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
@@ -68,8 +73,12 @@ export default function Desktop() {
         <>
           <DesktopWidgets />
 
-          {/* Single-click Desktop Icons Rail */}
-          <div className="absolute right-4 top-14 z-20 grid grid-cols-1 gap-2">
+          {/* Single-click Desktop Icons Rail (flips side in RTL so it never overlaps Hero) */}
+          <div
+            className={`absolute top-14 z-20 grid grid-cols-1 gap-2 ${
+              locale === 'ar' ? 'left-4' : 'right-4'
+            }`}
+          >
             {DESKTOP_ICONS.map((icon) =>
               icon.appId === 'whatsapp' ? (
                 <a
@@ -103,6 +112,7 @@ export default function Desktop() {
       <WindowManager />
       {!isMobile && viewMode === 'os' && <Taskbar />}
       <CommandPalette />
+      {!isMobile && <MagneticCursor />}
 
       {!booted && <BootScreen onSkip={skipBoot} />}
     </div>
